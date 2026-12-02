@@ -28,14 +28,14 @@ export default function Brands() {
         {logos.map((logo, i) => (
           <div
             key={i}
-            className="flex h-[115px] items-center justify-center border border-[#f0eeff]"
+            className="group flex h-[115px] items-center justify-center border border-[#f0eeff]"
           >
             <Image
               src={logo.src}
               alt=""
               width={logo.w}
               height={logo.h}
-              className="h-auto max-h-[42px] w-auto object-contain"
+              className="h-auto max-h-[42px] w-auto object-contain opacity-40 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
             />
           </div>
         ))}

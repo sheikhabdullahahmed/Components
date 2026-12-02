@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HeroPreview from "./HeroPreview";
 
 export default function Hero() {
   return (
@@ -33,14 +34,7 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto mt-10 max-w-[1440px] px-6 lg:px-20">
-        <Image
-          src="/images/hero.png"
-          alt="Saylbot dashboard preview"
-          width={1280}
-          height={687}
-          priority
-          className="w-full rounded-3xl"
-        />
+        <HeroPreview />
         <div className="absolute bottom-6 right-10 hidden h-[84px] w-[84px] items-center justify-center rounded-full bg-black lg:right-[108px] lg:flex">
           <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-white">
             <Image

@@ -1,5 +1,12 @@
 import Image from "next/image";
-import ScaledCanvas from "./ScaledCanvas";
+import ScrollProgress from "./ScrollProgress";
+
+// Cards travel into the rising bot and disappear behind it.
+const CARD_W = 288;
+const CARD_H = 157;
+const TARGET_X = 720;
+const TARGET_Y = 700;
+const PULL = 0.65;
 
 type UseCase = {
   title: string;
@@ -26,7 +33,7 @@ const cases: UseCase[] = [
 function Card({ title, color, bg, icon, style }: UseCase & { style?: React.CSSProperties }) {
   return (
     <div
-      className="flex w-[288px] flex-col gap-3 rounded-[18px] border-[0.5px] border-[#0000003d] bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
+      className="flex w-[288px] flex-col gap-[10px] rounded-[18px] border-[0.5px] border-[#0000003d] bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
       style={style}
     >
       <span
@@ -51,16 +58,16 @@ function Heading() {
   return (
     <>
       <div className="flex flex-col gap-6">
-        <h2 className="text-4xl leading-none lg:text-[60px]">
+        <h2 className="text-4xl leading-[1.2] lg:text-[60px] lg:leading-[72px]">
           Ask Anything. <br />
           <span className="font-medium">Know Everything.</span>
         </h2>
-        <p className="text-lg">
+        <p className="text-lg leading-[22px]">
           Get instant, accurate answers from your documents with <br className="hidden lg:block" />
           AI-powered intelligence.
         </p>
       </div>
-      <a href="#" className="rounded-full bg-black px-[21px] py-3.5 text-base font-medium text-white">
+      <a href="#" className="inline-flex h-12 w-[196px] items-center justify-center rounded-full bg-black text-base font-medium text-white">
         Create Your Ai Agent
       </a>
     </>
@@ -70,26 +77,41 @@ function Heading() {
 export default function UseCases() {
   return (
     <section className="bg-white">
-      <ScaledCanvas width={1440} height={1024} className="hidden lg:block">
-        <div className="absolute left-[476px] top-[362px] flex w-[488px] flex-col items-center gap-10 text-center">
+      <ScrollProgress width={1440} height={1024} className="use-cases-scroll hidden lg:block">
+        <div className="absolute left-[476px] top-[362px] z-40 flex w-[488px] flex-col items-center gap-10 text-center">
           <Heading />
         </div>
-        {cases.map((c) => (
-          <Card
-            key={c.title}
-            {...c}
-            style={{
-              position: "absolute",
-              left: c.x,
-              top: c.y,
-              transform: `rotate(${c.rotate}deg)`,
-              transformOrigin: "top left",
-            }}
-          />
-        ))}
-      </ScaledCanvas>
+        {cases.map((c) => {
+          // Card center moves PULL of the way toward the target.
+          const dx = Math.round((TARGET_X - (c.x + CARD_W / 2)) * PULL);
+          const dy = Math.round((TARGET_Y - (c.y + CARD_H / 2)) * PULL);
+          return (
+            <Card
+              key={c.title}
+              {...c}
+              style={{
+                position: "absolute",
+                left: c.x,
+                top: c.y,
+                zIndex: 10,
+                opacity: "clamp(0, calc((1 - var(--t)) * 3), 1)",
+                transform: `translate(calc(var(--t) * ${dx}px), calc(var(--t) * ${dy}px)) rotate(${c.rotate}deg)`,
+                transformOrigin: "top left",
+              }}
+            />
+          );
+        })}
+        <Image
+          src="/images/bot-image.svg"
+          alt=""
+          width={480}
+          height={480}
+          className="pointer-events-none absolute left-[480px] top-[830px] z-20 max-w-none"
+          style={{ transform: "translateY(calc((1 - var(--b)) * 380px))" }}
+        />
+      </ScrollProgress>
 
-      <div className="mx-auto max-w-[1280px] px-6 py-16 lg:hidden">
+      <div className="use-cases-grid mx-auto max-w-[1280px] px-6 py-16 lg:hidden">
         <div className="mx-auto mb-10 flex max-w-[488px] flex-col items-center gap-10 text-center">
           <Heading />
         </div>

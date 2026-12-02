@@ -52,7 +52,7 @@ export default function Features() {
               </p>
             </div>
             <span className="absolute bottom-24 right-8 flex items-center gap-2 rounded-lg bg-black px-3 py-1.5 text-[13px] text-white">
-              <span className="h-[7px] w-[7px] rounded-full bg-[#4ade80]" />
+              <span className="h-[7px] w-[7px] animate-pulse rounded-full bg-[#4ade80]" />
               Agent ready
             </span>
           </div>
@@ -66,8 +66,8 @@ export default function Features() {
               className="h-[259px] w-full object-cover"
             />
             <div className="absolute inset-x-0 top-0 h-6 bg-primary" />
-            <span className="absolute left-6 top-6 flex items-center gap-[7px] rounded-lg bg-black px-3 py-1.5 text-xs text-white">
-              <span className="h-[7px] w-[7px] rounded-full bg-[#16a34a]" />
+            <span className="absolute left-6 top-6 z-10 flex w-max items-center gap-[7px] whitespace-nowrap rounded-lg bg-black px-3 py-1.5 text-xs text-white">
+              <span className="h-[7px] w-[7px] animate-pulse rounded-full bg-[#16a34a]" />
               Online 24/7
             </span>
             <div className="absolute right-6 top-[75px] rounded-lg bg-black px-3.5 py-2.5 text-sm text-white">
