@@ -14,13 +14,17 @@ type Props = {
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 /**
- * Pins a fixed-size canvas scaled to fit the viewport and exposes scroll progress as CSS vars:
- * `--t` (cards, 0 → 1 over the first 70%) and `--b` (bot, 0 → 1 over the last 60%). Scrolling up reverses it.
- * The animation starts once the canvas top reaches the top of the screen.
+ * Pins a fixed-size canvas scaled to the viewport width and exposes scroll progress as CSS vars:
+ * `--b` (bot, 0 → 1 over the first half) and `--t` (cards, 0 → 1 from 20% to the end). Scrolling up reverses it.
+ * The canvas pins with its top at the top of the screen, so the top cards are fully visible when the animation
+ * starts. When it is taller than the screen, `--pan` slides it up in step with the cards (`--t`) until its bottom
+ * edge reaches the bottom of the screen, bringing the bottom cards and the bot into view.
  */
 export default function ScrollProgress({ width, height, scroll = 120, className = "", children }: Props) {
   const outer = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState<number | null>(null);
+  // How far the canvas sticks out below the screen (≤ 0); the pan distance.
+  const [overflow, setOverflow] = useState(0);
 
   useEffect(() => {
     const el = outer.current;
@@ -28,16 +32,23 @@ export default function ScrollProgress({ width, height, scroll = 120, className 
     let frame = 0;
     const update = () => {
       frame = 0;
+      const vh = window.innerHeight;
       const { top } = el.getBoundingClientRect();
-      const p = clamp(-top / ((scroll / 100) * window.innerHeight));
-      el.style.setProperty("--t", clamp(p / 0.7).toFixed(3));
-      el.style.setProperty("--b", clamp((p - 0.4) / 0.6).toFixed(3));
+      const p = clamp(-top / ((scroll / 100) * vh));
+      const pan = Math.min(0, vh - height * Math.min(1, el.clientWidth / width));
+      const t = clamp((p - 0.2) / 0.8);
+      el.style.setProperty("--b", clamp(p / 0.5).toFixed(3));
+      el.style.setProperty("--t", t.toFixed(3));
+      // Pan in step with the cards: they travel down further than the view moves up, so none leave the top.
+      el.style.setProperty("--pan", `${(t * pan).toFixed(1)}px`);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     const resize = () => {
-      setScale(Math.min(1, el.clientWidth / width, Math.max(0, window.innerHeight - 16) / height));
+      const s = Math.min(1, el.clientWidth / width);
+      setScale(s);
+      setOverflow(Math.min(0, window.innerHeight - height * s));
       onScroll();
     };
     resize();
@@ -59,13 +70,26 @@ export default function ScrollProgress({ width, height, scroll = 120, className 
     <div
       ref={outer}
       className={`relative ${className}`}
-      style={{ height: `calc(${height * s}px + ${scroll}vh)`, ["--t" as string]: 0, ["--b" as string]: 0 }}
+      // Pinned until the animation ends (p = 1). By then the canvas has panned up by `overflow`, so the negative
+      // bottom margin pulls the next section up to meet it, with no gap and no dead scroll.
+      style={{
+        height: `calc(${height * s}px + ${scroll}vh)`,
+        marginBottom: overflow,
+        ["--t" as string]: 0,
+        ["--b" as string]: 0,
+        ["--pan" as string]: "0px",
+      }}
     >
       <div
         className="sticky top-0 mx-auto overflow-visible"
-        style={{ width: width * s, height: height * s, visibility: scale === null ? "hidden" : "visible" }}
+        style={{
+          width: width * s,
+          height: height * s,
+          transform: "translateY(var(--pan))",
+          visibility: scale === null ? "hidden" : "visible",
+        }}
       >
-        <div className="relative overflow-visible" style={{ width, height, transform: `scale(${s})`, transformOrigin: "top left" }}>
+        <div className="relative overflow-y-clip" style={{ width, height, transform: `scale(${s})`, transformOrigin: "top left" }}>
           {children}
         </div>
       </div>

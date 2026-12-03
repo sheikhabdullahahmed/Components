@@ -44,21 +44,25 @@ export default function Faq() {
             alt=""
             width={118}
             height={118}
-            className="pointer-events-none absolute -top-[82px] right-4 z-10 hidden md:block xl:left-[95.3%] xl:right-auto"
+            className="pointer-events-none absolute -top-[82px] right-[100px] z-0 hidden md:block"
           />
           {items.map((item, i) => (
             <button
               key={item.q}
               type="button"
               onClick={() => setOpen(open === i ? -1 : i)}
-              className="flex items-start justify-between gap-6 rounded-xl bg-[#f4f4f4] p-6 text-left"
+              className="relative z-10 flex items-start justify-between gap-6 rounded-xl bg-[#f4f4f4] p-6 text-left"
               aria-expanded={open === i}
             >
               <span className="flex flex-col gap-[22px]">
-                <span className="text-xl md:text-[22px]">{item.q}</span>
-                {open === i && <span className="max-w-[864px] text-base">{item.a}</span>}
+                <span
+                  className={`flex min-h-7 items-center leading-none text-black ${open === i ? "text-xl md:text-[22px]" : "text-xl"}`}
+                >
+                  {item.q}
+                </span>
+                {open === i && <span className="max-w-[864px] text-base leading-6 text-[#00000099]">{item.a}</span>}
               </span>
-              <span className="mt-3 text-2xl leading-none text-primary" aria-hidden>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center text-2xl leading-none text-primary" aria-hidden>
                 {open === i ? "−" : "+"}
               </span>
             </button>

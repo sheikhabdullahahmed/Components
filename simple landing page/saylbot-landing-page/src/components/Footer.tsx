@@ -1,4 +1,9 @@
 import Image from "next/image";
+import InView from "./InView";
+
+// Hidden below the big SAYLBOT row's cropped bottom edge until the row is in view, then slides up.
+const rise =
+  "translate-y-[110%] transition-transform duration-700 ease-out group-data-[in-view=true]:translate-y-0 motion-reduce:translate-y-0 motion-reduce:transition-none";
 
 const socials = [
   { name: "LinkedIn", icon: "/images/linkdin.svg" },
@@ -52,19 +57,30 @@ export default function Footer() {
           <hr className="my-[70px] h-px border-0 bg-[linear-gradient(90deg,#FFFFFF_0%,#4735FD_50%,#FFFFFF_100%)]" />
           <p className="text-center font-light">© 2026 SAYLBOT. All rights reserved.</p>
         </div>
-        <div className="mx-auto mt-[0.18em] flex h-[0.81em] max-w-[1328px] select-none items-start justify-center overflow-hidden text-[min(19.5vw,300px)] font-bold leading-none text-white/30">
-          <span className="mt-0">SAYLB</span>
-          <span className="mt-[0.13em] inline-flex h-[0.68em] w-[0.68em] shrink-0 items-center justify-center self-start rounded-full bg-white">
-            <Image
-              src="/images/bot-image.svg"
-              alt=""
-              width={480}
-              height={480}
-              className="h-[85%] w-[85%] max-w-none"
-            />
-          </span>
-          <span className="mt-0">T</span>
-        </div>
+        {/* Each letter (and the bot "O") rises from below the cropped bottom edge, left to right, once in view. */}
+        <InView className="mx-auto mt-[0.18em] flex h-[0.81em] max-w-[1328px] select-none items-start justify-center overflow-hidden text-[min(19.5vw,300px)] font-bold leading-none text-white/30">
+          {[..."SAYLB", "bot", "T"].map((part, i) =>
+            part === "bot" ? (
+              <span
+                key={part}
+                className={`${rise} mt-[0.13em] inline-flex h-[0.68em] w-[0.68em] shrink-0 items-center justify-center self-start rounded-full bg-white`}
+                style={{ transitionDelay: `${i * 70}ms` }}
+              >
+                <Image
+                  src="/images/bot-image.svg"
+                  alt=""
+                  width={480}
+                  height={480}
+                  className="h-[85%] w-[85%] max-w-none"
+                />
+              </span>
+            ) : (
+              <span key={part} className={`${rise} inline-block`} style={{ transitionDelay: `${i * 70}ms` }}>
+                {part}
+              </span>
+            ),
+          )}
+        </InView>
       </div>
     </footer>
   );

@@ -30,12 +30,14 @@ export default function Brands() {
             key={i}
             className="group flex h-[115px] items-center justify-center border border-[#f0eeff]"
           >
+            {/* Exact Figma box per logo; `object-cover` crops the empty margin in logo-1.png like Figma's fill does. */}
             <Image
               src={logo.src}
               alt=""
               width={logo.w}
               height={logo.h}
-              className="h-auto max-h-[42px] w-auto object-contain opacity-40 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+              className="object-cover opacity-40 transition-opacity duration-300 group-hover:opacity-100"
+              style={{ width: logo.w, height: logo.h }}
             />
           </div>
         ))}

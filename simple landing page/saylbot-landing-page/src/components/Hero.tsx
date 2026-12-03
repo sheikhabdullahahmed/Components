@@ -1,5 +1,5 @@
 import Image from "next/image";
-import HeroPreview from "./HeroPreview";
+import StlChat from "./StlChat";
 
 export default function Hero() {
   return (
@@ -23,7 +23,7 @@ export default function Hero() {
         <div className="flex flex-wrap justify-center gap-3">
           <a
             href="#"
-            className="rounded-full bg-black px-[18px] py-3 text-lg text-white"
+            className="inline-flex h-[46px] items-center gap-2.5 rounded-[100px] bg-black px-[18px] py-3 text-lg leading-[22px] text-white"
           >
             Create Your AI Agent
           </a>
@@ -34,18 +34,18 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto mt-10 max-w-[1440px] px-6 lg:px-20">
-        <HeroPreview />
-        <div className="absolute bottom-6 right-10 hidden h-[84px] w-[84px] items-center justify-center rounded-full bg-black lg:right-[108px] lg:flex">
-          <div className="flex h-[60px] w-[60px] items-center justify-center rounded-full bg-white">
-            <Image
-              src="/images/avatar.png"
-              alt=""
-              width={42}
-              height={42}
-              className="h-[42px] w-[42px] rounded-full"
-            />
-          </div>
+        {/* The screenshot inside saylanitech.svg ends in a 2px dark strip; the wrapper crops it off. */}
+        <div className="overflow-hidden rounded-xl">
+          <Image
+            src="/images/saylanitech.svg"
+            alt="Saylbot dashboard preview"
+            width={1280}
+            height={687}
+            priority
+            className="-mb-[3px] block h-auto w-full"
+          />
         </div>
+        <StlChat />
       </div>
     </section>
   );

@@ -17,6 +17,91 @@
   --font-mono: var(--font-jetbrains-mono);
 }
 
+/* Features card: cursor glides to "Create agent", clicks, and leaves. */
+.animate-cursor-click {
+  animation: cursor-click 4s ease-in-out infinite;
+}
+
+.animate-button-press {
+  animation: button-press 4s ease-in-out infinite;
+}
+
+@keyframes cursor-click {
+    0%,
+    10% {
+      transform: translate(-160px, 70px);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    45%,
+    52% {
+      transform: translate(0, 0) scale(1);
+    }
+    56% {
+      transform: translate(0, 0) scale(0.8);
+    }
+    60%,
+    75% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    95%,
+    100% {
+      transform: translate(-160px, 70px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes button-press {
+    0%,
+    40%,
+    80%,
+    100% {
+      background-color: #000000;
+      transform: scale(1);
+    }
+    45%,
+    52% {
+      background-color: #2b2b2b;
+    }
+    56% {
+      background-color: #2b2b2b;
+      transform: scale(0.95);
+    }
+    60%,
+    75% {
+      background-color: #2b2b2b;
+      transform: scale(1);
+    }
+  }
+
+/* Hero STL badge: the two rings breathe out and back in, like a buffering indicator. */
+.animate-ring-breathe {
+  animation: ring-breathe 2s ease-in-out infinite;
+}
+
+@keyframes ring-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cursor-click,
+  .animate-button-press,
+  .animate-ring-breathe {
+    animation: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -26,14 +111,4 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-figtree), sans-serif;
-}
-
-@media (min-width: 1024px) and (max-height: 850px) {
-  .use-cases-scroll {
-    display: none;
-  }
-
-  .use-cases-grid {
-    display: block;
-  }
 }
