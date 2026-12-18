@@ -37,8 +37,8 @@ const chatStyles = `
 .stl-msg-usr { animation: stl-fadeUsr 0.3s ease both; }
 .stl-dot { animation: stl-bounce 1.2s infinite; }
 .stl-send { transition: opacity .15s, transform .1s; }
-.stl-send:hover { opacity: 0.85; }
-.stl-send:active { transform: scale(0.95); }
+.stl-send:not(:disabled):hover { opacity: 0.85; }
+.stl-send:not(:disabled):active { transform: scale(0.95); }
 .stl-body { scrollbar-width: none; scroll-behavior: smooth; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 32px); mask-image: linear-gradient(to bottom, transparent 0, #000 32px); }
 .stl-body::-webkit-scrollbar { display: none; }
 `;
@@ -228,10 +228,8 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
         )}
       </div>
 
-      <form
-        onSubmit={send}
-        className="flex h-11 shrink-0 items-center justify-between gap-2.5 rounded-lg border-[0.5px] border-[#0000001F] bg-white px-3 py-1.5"
-      >
+      {/* Pill input with the send button as a separate square beside it; the button is faded until there's text. */}
+      <form onSubmit={send} className="flex shrink-0 items-center gap-2.5">
         <input
           type="text"
           value={input}
@@ -240,12 +238,13 @@ function ChatWindow({ onClose }: { onClose: () => void }) {
             setInput(e.target.value);
           }}
           placeholder="Type your message..."
-          className="min-w-0 flex-1 bg-transparent text-xs text-black outline-none placeholder:text-[#909090]"
+          className="h-10 min-w-0 flex-1 rounded-full border border-[#0000001F] bg-white px-5 text-sm text-black outline-none transition-colors placeholder:text-[#909090] focus:border-[#7F3AED]"
         />
         <button
           type="submit"
           aria-label="Send"
-          className="stl-send flex h-[30px] w-[30px] shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[linear-gradient(180deg,#A47BF5_0%,#7F3AED_100%)]"
+          disabled={!input.trim()}
+          className="stl-send flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[linear-gradient(180deg,#A47BF5_0%,#7F3AED_100%)] disabled:cursor-default disabled:opacity-50"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
             <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
