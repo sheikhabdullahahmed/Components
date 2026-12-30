@@ -1,0 +1,12 @@
+# Secrets - API keys yahan kabhi commit na karein
+.env
+*.key
+secrets/
+
+# Unreal project folders (agar project yahan bane)
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
